@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alpine + Tailwind Boilerplate</title>
+    <link rel="stylesheet" href="dist/style.css" />
+  </head>
+  <body class="bg-gray-100 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <header class="text-center">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">
+          Alpine.js + Tailwind CSS v4
+        </h1>
+        <p class="text-gray-600">Boilerplate - Execute npm run build</p>
+      </header>
+
+      <section x-data="{ open: false, count: 0 }" class="space-y-6">
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <h2 class="text-2xl font-semibold text-gray-700 mb-4">
+            Toggle e Contador
+          </h2>
+          <button
+            @click="open = !open"
+            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          >
+            <span x-text="open ? 'Fechar' : 'Abrir'"></span>
+          </button>
+
+          <div x-show="open" x-collapse class="mt-4 p-4 bg-gray-50 rounded-lg">
+            <p>Painel com collapse!</p>
+          </div>
+
+          <div class="mt-6">
+            <p>
+              Contador:
+              <span x-text="count" class="font-bold text-blue-600"></span>
+            </p>
+            <div class="flex gap-2 mt-2">
+              <button
+                @click="count--"
+                class="px-4 py-2 bg-red-500 text-white rounded"
+              >
+                -
+              </button>
+              <button
+                @click="count++"
+                class="px-4 py-2 bg-green-500 text-white rounded"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white rounded-xl shadow-md p-6"
+          x-data="{ items: ['Tailwind v4', 'Alpine v3', 'Sem CDN', 'BoilerPlate com libs instaladas'] }"
+        >
+          <h2 class="text-2xl font-semibold text-gray-700 mb-4">
+            Lista Reativa
+          </h2>
+          <ul class="space-y-2">
+            <template x-for="item in items" :key="item">
+              <li class="p-2 bg-gray-50 rounded" x-text="item"></li>
+            </template>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <script src="dist/bundle.js"></script>
+  </body>
+</html>
